@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HeaderLens local result",
+  "description": "In-browser TypeScript inspection outcome. No remote API exists.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["ok", "report"],
+      "additionalProperties": false,
+      "properties": {
+        "ok": { "const": true },
+        "report": {
+          "type": "object",
+          "required": ["findings", "headerCount", "statusCode", "duplicates"],
+          "additionalProperties": false,
+          "properties": {
+            "headerCount": { "type": "integer", "minimum": 1, "maximum": 256 },
+            "statusCode": { "type": ["integer", "null"], "minimum": 100, "maximum": 599 },
+            "duplicates": { "type": "array", "items": { "type": "string" } },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "status", "detail", "action"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "status": { "enum": ["pass", "review", "missing", "info"] },
+                  "detail": { "type": "string" },
+                  "action": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["ok", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "ok": { "const": false },
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "additionalProperties": false,
+          "properties": { "code": { "type": "string" }, "message": { "type": "string" } }
+        }
+      }
+    }
+  ]
+}

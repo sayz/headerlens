@@ -1,0 +1,11 @@
+# HeaderLens
+
+> A private-by-design HTTP response-header review tool. All parsing runs in the visitor's browser, not on a server.
+
+## Resources
+
+- [Application](https://headerlens.ben-ba7.workers.dev/): inspect one authorized response block; do not paste real secrets on an untrusted device.
+- [Source and documentation](https://github.com/sayz/headerlens): MIT licensed source, tests, scope and limitations.
+- [Local result schema](https://headerlens.ben-ba7.workers.dev/result-schema.json): contract for the pure local TypeScript function, not a remote endpoint.
+
+Results are context-dependent observations, not vulnerability findings or security certifications. The service provides no remote scanning, uploads, accounts or persistent data.
