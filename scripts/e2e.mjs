@@ -58,6 +58,69 @@ try {
     await page.close();
     console.log(JSON.stringify({ event: "browser_pass", width, height }));
   }
+  {
+    const context = await browser.newContext({
+      permissions: ["clipboard-read", "clipboard-write"],
+    });
+    const page = await context.newPage();
+    const req = [];
+    page.on("request", (r) => req.push(r.url()));
+    await page.goto(base);
+    await page.waitForLoadState("networkidle");
+    const before = req.length;
+    const fake = "HL_FAKE_COOKIE_843fd",
+      auth = "HL_FAKE_AUTH_12e0fd",
+      host = "example-private.invalid";
+    const source =
+      "Set-Cookie: session=" +
+      fake +
+      "; Secure; HttpOnly; SameSite=Lax; Expires=Wed, 21 Oct 2030 07:28:00 GMT\nSet-Cookie: other=demo; SameSite=None\nAuthorization: Bearer " +
+      auth +
+      "\nLocation: https://" +
+      host +
+      "/\nContent-Security-Policy-Report-Only: default-src 'self'\nContent-Security-Policy: default-src 'none'; base-uri 'none'\nContent-Security-Policy: script-src *; base-uri 'none'; object-src 'none'";
+    const input = page.getByRole("textbox", { name: "HTTP response headers" });
+    await input.fill(source);
+    await page.getByRole("button", { name: "Inspect headers" }).click();
+    await page.getByRole("button", { name: "Copy report" }).click();
+    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+    for (const s of [fake, auth, host])
+      assert.ok(
+        !clipboard.includes(s) &&
+          !page.url().includes(s) &&
+          !(await page.locator("#report").innerText()).includes(s),
+      );
+    assert.match(clipboard, /2 Set-Cookie line/);
+    assert.match(clipboard, /Multiple policies may restrict/);
+    await context.setOffline(true);
+    await input.fill(source);
+    await input.press("Control+Enter");
+    assert.ok(await page.getByText("7 headers inspected", { exact: false }).isVisible());
+    assert.equal(req.length, before);
+    const persisted = await page.evaluate(async () => ({
+      local: Object.entries(localStorage),
+      session: Object.entries(sessionStorage),
+      cookies: document.cookie,
+      db: await indexedDB.databases(),
+      history: history.length,
+      url: location.href,
+    }));
+    assert.deepEqual(persisted.local, []);
+    assert.deepEqual(persisted.session, []);
+    assert.deepEqual(persisted.db, []);
+    assert.equal(persisted.cookies, "");
+    assert.ok(!JSON.stringify(persisted).includes(fake));
+    await context.close();
+    console.log(
+      JSON.stringify({
+        event: "privacy_acceptance_pass",
+        onsiteRequestsDuringAnalysis: req.length - before,
+        offline: true,
+        reportRedacted: true,
+        storageEmpty: true,
+      }),
+    );
+  }
 } finally {
   await browser.close();
 }
