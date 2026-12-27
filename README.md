@@ -6,6 +6,8 @@
 
 Paste a single HTTP response header block, inspect its security-related fields and copy a sanitized Markdown report. No URL scanning, uploads, analytics or user accounts. No overall security score: each finding is an actionable indicator, not a vulnerability or compliance certification.
 
+![HeaderLens desktop preview](screenshot.webp)
+
 ## Usage
 
 1. In browser Developer Tools → Network, copy an authorized response's headers, or run curl -I https://example.com.
@@ -47,7 +49,16 @@ All build checks must pass. Wrangler deploys assets only:
     npm run deploy
     npm run smoke -- https://headerlens.ben-ba7.workers.dev/
 
-Use an API token restricted to this Worker or the narrowly scoped existing Cloudflare build integration. Never commit credentials or account IDs. GitHub CI runs a release gate on every PR/push. See the deployment workflow and [design](docs/DESIGN.md).
+GitHub Actions checks lint, format, types, coverage, integration and browser smoke on every PR/push. On main, the deploy job requires successful checks and the repository variable DEPLOY_ENABLED=true. The production job uses encrypted CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets. The Cloudflare token is scoped to Individual Workers Editor on HeaderLens only. Never commit credentials or account IDs. See the deployment workflow and [design](docs/DESIGN.md).
+
+## Verified release quality
+
+- 9 unit tests, 100% line/branch/function coverage of the core inspection module; minimum enforced 80%.
+- Four Chromium viewport flows (320, 390, 768, 1440px), plus a separate offline privacy acceptance scenario: no new requests, empty browser storage, sanitized clipboard report, same-origin only assets.
+- Static HTTP smoke checks verify the home page, hashed assets, health, favicon, 404 and security headers. CI and the live release smoke passed in [run 8](https://github.com/sayz/headerlens/actions/runs/52085708726).
+- Lighthouse 13.9.1 on the built local app: mobile and desktop Performance 100, Accessibility 100, Best Practices 100, SEO 100, experimental Agentic Browsing 98 (rounded). Accessibility score is not equivalent to full WCAG certification. No actual device or screen reader was used.
+- npm audit on the locked development toolchain: 0 reported vulnerabilities at release time. No runtime dependency.
+- 12 static files, 27,793 bytes before compression (JS and CSS 18,200 bytes). No server compute, accounts or stored data.
 
 ## Limits and privacy
 
