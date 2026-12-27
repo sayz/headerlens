@@ -1,0 +1,11 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:headerlens.ben-ba7.workers.dev:result-schema",
+      "displayName": "HeaderLens local inspection result schema",
+      "type": "application/schema+json",
+      "url": "https://headerlens.ben-ba7.workers.dev/result-schema.json"
+    }
+  ]
+}
