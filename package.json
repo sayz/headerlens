@@ -1,0 +1,31 @@
+{
+  "name": "headerlens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run build && node scripts/local-server.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-test-coverage --test-coverage-include=src/inspect.ts --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 --test test/*.test.ts",
+    "build": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "deploy": "npx --yes wrangler@4.177.0 deploy"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@typescript-eslint/parser": "8.77.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}

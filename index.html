@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review HTTP security response headers locally. No upload, no account, no network scanning."
+    />
+    <meta name="theme-color" content="#0b1626" />
+    <title>HeaderLens — Private HTTP header review</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/"
+          ><span class="mark" aria-hidden="true">H</span> Header<span>Lens</span></a
+        ><span class="quiet">LOCAL-FIRST · OPEN SOURCE</span>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <section class="intro">
+        <div class="eyebrow"><span class="dot"></span> PRIVATE BY DESIGN</div>
+        <h1>HTTP header review.</h1>
+        <p>
+          Paste an HTTP response header block. Get a readable, actionable security review in seconds
+          — without sending a byte of your input to a server.
+        </p>
+      </section>
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="input-heading">
+          <div class="panel-top">
+            <div>
+              <span class="step">01 / INPUT</span>
+              <h2 id="input-heading">Response headers</h2>
+            </div>
+            <span id="char-count" class="quiet">0 / 32,768</span>
+          </div>
+          <div class="toolbar">
+            <button id="sample" type="button" class="secondary">Good example</button
+            ><button id="review-sample" type="button" class="secondary">Review example</button
+            ><button id="clear" type="button" class="ghost">Clear</button>
+          </div>
+          <form id="form">
+            <label for="headers" class="sr-only">HTTP response headers</label>
+            <textarea
+              id="headers"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              aria-describedby="input-help"
+              placeholder="HTTP/2 200&#10;Content-Type: text/html&#10;Content-Security-Policy: default-src 'self'"
+            ></textarea>
+            <p class="hint" id="input-help">
+              One final response block, one header per line. Remove real credentials before pasting.
+              Maximum 32,768 characters.
+            </p>
+            <div class="error" id="error" role="alert" hidden></div>
+            <div class="actions">
+              <button class="primary" type="submit">
+                Inspect headers <span aria-hidden="true">→</span></button
+              ><span class="hint">Ctrl / ⌘ + Enter</span>
+            </div>
+          </form>
+          <details>
+            <summary>How do I get response headers?</summary>
+            <p>
+              In your browser's developer tools, open Network, select an authorized request, then
+              copy Response Headers. Or run a HEAD request against a site you control:
+            </p>
+            <pre><code>curl -I https://example.com</code></pre>
+            <p>
+              Paste only the final response if there are redirects. HEAD responses can differ from
+              GET.
+            </p>
+          </details>
+        </section>
+        <section class="panel output-panel" aria-labelledby="report-heading">
+          <div class="panel-top">
+            <div>
+              <span class="step">02 / REVIEW</span>
+              <h2 id="report-heading">Inspection report</h2>
+            </div>
+            <button class="secondary export" id="copy" type="button" disabled>Copy report</button>
+          </div>
+          <div id="report-status" role="status" aria-live="polite" class="status-line">
+            Ready to inspect
+          </div>
+          <div id="report">
+            <div class="empty">
+              <span class="empty-icon" aria-hidden="true">↳</span>
+              <h3>Start with a header block</h3>
+              <p>
+                Use an example to see the review, or paste your own. No external request is made.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <aside class="privacy">
+        <span class="privacy-icon" aria-hidden="true">✓</span>
+        <div>
+          <h2>Local processing. Honest results.</h2>
+          <p>
+            No analytics, no uploads, no persistence. Findings are configuration indicators, not an
+            overall vulnerability score or certification. Always validate in context.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <footer class="wrap footer">
+      <span>HeaderLens · MIT licensed</span
+      ><a href="https://github.com/sayz/headerlens" rel="noopener noreferrer">Source on GitHub ↗</a>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
